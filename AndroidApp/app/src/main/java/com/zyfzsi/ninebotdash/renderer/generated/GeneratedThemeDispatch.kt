@@ -30,6 +30,7 @@ fun dispatchGeneratedTheme(
         DashboardTheme.WARP_TUNNEL -> drawWarpTunnelTheme(canvas = canvas, powerFX = powerFX, reactiveFX = reactiveFX, s = s)
         DashboardTheme.APEX_DIAL -> drawApexDialTheme(canvas = canvas, powerFX = powerFX, reactiveFX = reactiveFX, s = s)
         DashboardTheme.WINDLINE -> drawWindlineTheme(canvas = canvas, powerFX = powerFX, reactiveFX = reactiveFX, s = s)
+        DashboardTheme.EVA_COCKPIT -> drawEVACockpitTheme(canvas = canvas, powerFX = powerFX, reactiveFX = reactiveFX, s = s)
         DashboardTheme.ORBITAL_POST -> drawOrbitalPostTheme(canvas = canvas, powerFX = powerFX, reactiveFX = reactiveFX, s = s)
         DashboardTheme.MOON -> drawMoonTheme(canvas = canvas, powerFX = powerFX, reactiveFX = reactiveFX, s = s)
         DashboardTheme.LIGHT_DOTS -> drawLightDotsTheme(canvas = canvas, powerFX = powerFX, reactiveFX = reactiveFX, s = s)

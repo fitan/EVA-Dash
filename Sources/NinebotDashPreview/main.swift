@@ -27,6 +27,14 @@ private func parseArg(_ flag: String, default fallback: String? = nil) -> String
     return args[idx + 1]
 }
 
+// EVA cockpit tuning flags -> env vars consumed by EVACockpitTuning.load()
+//   --eva-warp 45        warp tunnel / clamp deployment start speed (km/h)
+//   --eva-critical 100   emergency suite trigger speed (km/h)
+//   --eva-impact on|off  2-frame manga impact flash
+if let v = parseArg("--eva-warp") { setenv("EVA_WARP_THRESHOLD", v, 1) }
+if let v = parseArg("--eva-critical") { setenv("EVA_CRITICAL_THRESHOLD", v, 1) }
+if let v = parseArg("--eva-impact") { setenv("EVA_IMPACT_FLASH", v, 1) }
+
 private func generateAppIconPNG(to path: String) throws {
     let size = 1024
     let cs = CGColorSpaceCreateDeviceRGB()
@@ -1272,10 +1280,17 @@ if let animDir = parseArg("--dump-anim") {
 
     let dt = 1.0 / Double(fpsVal)
     let baseTime = Date()
-    // Warm up simulator slightly into active riding
-    for _ in 0..<80 { _ = simulator.advance(dt: 0.04, dashboardConnected: true) }
+    // --eva-demo replays the original EVA showcase arc (18 -> 45 -> 118 -> REGEN).
+    let evaDemo = CommandLine.arguments.contains("--eva-demo")
+    let evaDrive = EVADemoDrive()
+    if !evaDemo {
+        // Warm up simulator slightly into active riding
+        for _ in 0..<80 { _ = simulator.advance(dt: 0.04, dashboardConnected: true) }
+    }
     for i in 0..<count {
-        var raw = simulator.advance(dt: dt, dashboardConnected: true, batteryLevel: 0.86)
+        var raw = evaDemo
+            ? evaDrive.advance(dt: dt)
+            : simulator.advance(dt: dt, dashboardConnected: true, batteryLevel: 0.86)
         raw.timestamp = baseTime.addingTimeInterval(Double(i) * dt)
         let snap = displayAnimator.step(target: raw, dt: dt)
         guard let pb = renderer.renderPixelBuffer(snapshot: snap, theme: theme),

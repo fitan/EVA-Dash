@@ -1,3 +1,8 @@
+<!-- rebrand:start -->
+> **非官方修改版 / Unofficial derivative**  
+> 本仓库为 **EVA Dash**（com.fitan.evadash），基于 NinebotDash 修改，与原作者无隶属关系。详见 [MODIFIED.md](MODIFIED.md)。
+<!-- rebrand:end -->
+
 <div align="center">
   <img src="assets/app-icon.png" alt="NinebotDash Icon" width="112" />
   <h1>NinebotDash</h1>

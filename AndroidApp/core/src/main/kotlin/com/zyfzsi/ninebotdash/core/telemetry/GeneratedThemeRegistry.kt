@@ -32,6 +32,7 @@ enum class DashboardTheme(
     WARP_TUNNEL("warp", "曲速穿梭", "动态3D曲速隧道 · 随速星流穿梭 · 等离子能量翼", "动态科幻穿梭", "动态科幻穿梭风格：内置 3D 透视八角曲速隧道、56 道随速拉长星流光束、跑道脉冲与转向视差，居中大车速配双侧瞄准弧与宽幅等离子功率/G 值推进带，静止待机时亦保持柔顺动态漂移。", ThemeTier.OFFICIAL, "@Fancy", "https://github.com/zyfzsi", false),
     APEX_DIAL("apex", "钛曜巨盘", "纯白巨型座拱表盘 · 极简线性功率 · 单轴无框底栏", "超大主表盘", "克制原厂风巨型单表盘座舱：采用纯白与钛灰单色主视觉配高区朱红警示，超大座拱主车速盘占据大幅画面，右翼集成时间与线性功率/纵向 G 共用推进槽，底部单轴无框排布紧凑胎压、内联电量条与里程。", ThemeTier.OFFICIAL, "@Fancy", "https://github.com/zyfzsi", false),
     WINDLINE("windline", "风切线", "朱红骑手 · 赛道弯线 · 冲线旗", "弯线赛道", "骑手望向中央时速，靛蓝弯线接入双向负载条。底部并排显示本次极速、当前时间与单程里程，导航开启时骑手让位。", ThemeTier.COMMUNITY, "cixiangtao", "https://github.com/cixiangtao", false),
+    EVA_COCKPIT("evacockpit", "EVA 剧场版", "八边形核心 · 约束夹爪 · 100km/h 全屏告警", "初号机座舱", "福音战士剧场版风格：八边形陀螺核心配四枚梯形约束夹爪与爬升能量弧，左侧电源波形翼、右侧同步率读数，超过 100 km/h 触发滚动警戒条、十六枚警告六边形与八窗口报错洪流。", ThemeTier.COMMUNITY, "@an", null, false),
     ORBITAL_POST("orbitalpost", "星轨邮局", "暗夜星河 · 月牙刻度 · 星兔邮差", "深夜星邮", "星兔沿深蓝夜空送信，月牙环抱实时车速与负载。左下显示当前时间，右侧依次显示本次极速和单程里程，导航开启时替换星兔。", ThemeTier.COMMUNITY, "cixiangtao", "https://github.com/cixiangtao", false),
     MOON("moon", "月球", "矢量月面 · 随负荷变色光环 · 双向功率弧", "月面光环", "纯矢量月球居中承载大车速，月面外的光环在静止时偏冷蓝、输出功率时转暖橙红、动能回收时转绿，左侧弧线同步显示驱动与回收；下方整瓦功率/纵向 G 共用读数，底部无框排布时间、电压、里程、电量与续航，导航时地图自动让位。", ThemeTier.COMMUNITY, "@shaun071212-cell", "https://github.com/shaun071212-cell", false),
     LIGHT_DOTS("lightdots", "光点", "光点阵列 · 0.32 秒恒定脉冲 · 整瓦功率", "金色光点环", "黑底点阵画布上，居中的金色光点环以固定 0.32 秒节拍向外扩散冲击波，静止待命显示 READY，起步后切换为大车速；下方整瓦功率/纵向 G 共用读数，底部无框排布时间、电压、里程、电量与续航，导航时地图自动让位。", ThemeTier.COMMUNITY, "@shaun071212-cell", "https://github.com/shaun071212-cell", false),
@@ -55,6 +56,7 @@ enum class DashboardTheme(
             WARP_TUNNEL -> ThemeCapabilities(isReactiveLayout = true, supportsNavigation = true, usesMapBackdrop = true, isContinuousDynamic = true)
             APEX_DIAL -> ThemeCapabilities(isReactiveLayout = true, supportsNavigation = true, usesMapBackdrop = true, isContinuousDynamic = false)
             WINDLINE -> ThemeCapabilities(isReactiveLayout = true, supportsNavigation = true, usesMapBackdrop = true, isContinuousDynamic = false)
+            EVA_COCKPIT -> ThemeCapabilities(isReactiveLayout = true, supportsNavigation = true, usesMapBackdrop = true, isContinuousDynamic = true)
             ORBITAL_POST -> ThemeCapabilities(isReactiveLayout = true, supportsNavigation = true, usesMapBackdrop = true, isContinuousDynamic = false)
             MOON -> ThemeCapabilities(isReactiveLayout = true, supportsNavigation = true, usesMapBackdrop = true, isContinuousDynamic = false)
             LIGHT_DOTS -> ThemeCapabilities(isReactiveLayout = true, supportsNavigation = true, usesMapBackdrop = true, isContinuousDynamic = true)
@@ -76,6 +78,7 @@ enum class DashboardTheme(
             WARP_TUNNEL -> ThemeCompatibility(brands = listOf(DashboardBrand.NINEBOT, DashboardBrand.ZEEHO), screens = listOf(DashboardScreenSize.FOUR_THREE_INCH, DashboardScreenSize.FIVE_INCH, DashboardScreenSize.SIX_TWO_INCH, DashboardScreenSize.SEVEN_INCH), supportsAllBrands = true, supportsAllScreens = true)
             APEX_DIAL -> ThemeCompatibility(brands = listOf(DashboardBrand.NINEBOT, DashboardBrand.ZEEHO), screens = listOf(DashboardScreenSize.FOUR_THREE_INCH, DashboardScreenSize.FIVE_INCH, DashboardScreenSize.SIX_TWO_INCH, DashboardScreenSize.SEVEN_INCH), supportsAllBrands = true, supportsAllScreens = true)
             WINDLINE -> ThemeCompatibility(brands = listOf(DashboardBrand.NINEBOT, DashboardBrand.ZEEHO), screens = listOf(DashboardScreenSize.FOUR_THREE_INCH, DashboardScreenSize.FIVE_INCH, DashboardScreenSize.SIX_TWO_INCH, DashboardScreenSize.SEVEN_INCH), supportsAllBrands = true, supportsAllScreens = true)
+            EVA_COCKPIT -> ThemeCompatibility(brands = listOf(DashboardBrand.NINEBOT, DashboardBrand.ZEEHO), screens = listOf(DashboardScreenSize.FOUR_THREE_INCH, DashboardScreenSize.FIVE_INCH, DashboardScreenSize.SIX_TWO_INCH, DashboardScreenSize.SEVEN_INCH), supportsAllBrands = true, supportsAllScreens = true)
             ORBITAL_POST -> ThemeCompatibility(brands = listOf(DashboardBrand.NINEBOT, DashboardBrand.ZEEHO), screens = listOf(DashboardScreenSize.FOUR_THREE_INCH, DashboardScreenSize.FIVE_INCH, DashboardScreenSize.SIX_TWO_INCH, DashboardScreenSize.SEVEN_INCH), supportsAllBrands = true, supportsAllScreens = true)
             MOON -> ThemeCompatibility(brands = listOf(DashboardBrand.NINEBOT, DashboardBrand.ZEEHO), screens = listOf(DashboardScreenSize.FOUR_THREE_INCH, DashboardScreenSize.FIVE_INCH, DashboardScreenSize.SIX_TWO_INCH, DashboardScreenSize.SEVEN_INCH), supportsAllBrands = true, supportsAllScreens = true)
             LIGHT_DOTS -> ThemeCompatibility(brands = listOf(DashboardBrand.NINEBOT, DashboardBrand.ZEEHO), screens = listOf(DashboardScreenSize.FOUR_THREE_INCH, DashboardScreenSize.FIVE_INCH, DashboardScreenSize.SIX_TWO_INCH, DashboardScreenSize.SEVEN_INCH), supportsAllBrands = true, supportsAllScreens = true)
@@ -97,6 +100,7 @@ enum class DashboardTheme(
             WARP_TUNNEL -> listOf(ThemeStyleTag.SCIFI)
             APEX_DIAL -> listOf(ThemeStyleTag.MECHANICAL, ThemeStyleTag.MINIMAL)
             WINDLINE -> listOf(ThemeStyleTag.RACING)
+            EVA_COCKPIT -> listOf(ThemeStyleTag.SCIFI, ThemeStyleTag.MECHANICAL, ThemeStyleTag.RACING)
             ORBITAL_POST -> listOf(ThemeStyleTag.SCIFI)
             MOON -> listOf(ThemeStyleTag.MINIMAL, ThemeStyleTag.SCIFI)
             LIGHT_DOTS -> listOf(ThemeStyleTag.MINIMAL, ThemeStyleTag.PIXEL)

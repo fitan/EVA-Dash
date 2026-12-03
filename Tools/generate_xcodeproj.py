@@ -333,7 +333,7 @@ pbxproj = f"""// !$*UTF8*$!
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.6.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotdash;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitan.evadash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -355,7 +355,7 @@ pbxproj = f"""// !$*UTF8*$!
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.6.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotdash;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitan.evadash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;

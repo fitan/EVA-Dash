@@ -45,6 +45,19 @@ public final class DashboardRenderer {
     private let reactiveFX = ReactiveThemeState()
     private let nitroFX = NitroOverlayFXState()
 
+    /// GPU-backed EVA cockpit (iOS/macOS only). Android uses the DashCanvas twin.
+    private lazy var evaCockpitGPU: EVACockpitGPURenderer? = {
+        guard let renderer = EVACockpitGPURenderer() else { return nil }
+        renderer.tuning = evaCockpitTuning
+        renderer.warmUp()
+        return renderer
+    }()
+
+    /// Tunable EVA cockpit thresholds: warp start, critical trigger, impact flash.
+    public var evaCockpitTuning = EVACockpitTuning.load() {
+        didSet { evaCockpitGPU?.tuning = evaCockpitTuning }
+    }
+
     public init() {
         let defaultKey = PoolSizeKey(width: Self.width, height: Self.height)
         if let pool = Self.createPool(width: Self.width, height: Self.height) {
@@ -70,6 +83,18 @@ public final class DashboardRenderer {
     ) -> CVPixelBuffer? {
         let renderW = max(64, Int(screenProfile.width.rounded()))
         let renderH = max(64, Int(screenProfile.height.rounded()))
+
+        // EVA cockpit renders through the full Metal + SpriteKit pipeline (bloom, radial blur,
+        // ACES tone mapping) which the CoreGraphics DashCanvas backend cannot express.
+        // Only on the native 848x480 5-inch profile; other screens fall back to the vector twin.
+        if theme == .evaCockpit,
+           renderW == EVACockpitGPURenderer.width,
+           renderH == EVACockpitGPURenderer.height,
+           let gpu = evaCockpitGPU,
+           let gpuBuffer = gpu.render(snapshot: snapshot) {
+            return gpuBuffer
+        }
+
         guard let buffer = leasePixelBuffer(width: renderW, height: renderH) else { return nil }
         CVPixelBufferLockBaseAddress(buffer, [])
         defer { CVPixelBufferUnlockBaseAddress(buffer, []) }

@@ -42,6 +42,7 @@
 		1B0C7B69C9ECCD9186B5AA4D /* DashboardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */; };
 		B90EC9CAAE45372E4207E8F7 /* DiagnosticLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */; };
 		DA9A480E777C8710FBD9684E /* DisplayTelemetryAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */; };
+		D1F690ED0CE64688A340485E /* EVADemoDrive.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0624365332322190A73B473 /* EVADemoDrive.swift */; };
 		E5C51264910B204A1608F857 /* GeneratedThemeRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */; };
 		DF5ED133A0509A6BC54DD46E /* GeneratedWhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */; };
 		5ECE4376EEF13A8025EEA451 /* HTTPPreviewServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D96F07E19354B21637482D /* HTTPPreviewServer.swift */; };
@@ -65,6 +66,7 @@
 		6CA53A5F777BFFDD3840E439 /* ApexDialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */; };
 		BDB87FD54A192C00330E6DA6 /* BladeSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C339F7941C5E76C073A50597 /* BladeSportTheme.swift */; };
 		FFDE89BFD58A7139BDF19282 /* CoinOpTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0067B613E2032D2132179291 /* CoinOpTheme.swift */; };
+		E12E1CF27A68B4D21F5AC41C /* EVACockpitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 624CDCFDCDAC894A9F1D6667 /* EVACockpitTheme.swift */; };
 		ADC18E46F5C5DB65080DA0DB /* LightDotsTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */; };
 		4C967E2152963F2C83EC95F3 /* MoonTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9D7FE5E17342A9472F439C /* MoonTheme.swift */; };
 		CB4BB2B41C2AEFCDC32CEB02 /* OrbitalPostTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */; };
@@ -73,6 +75,10 @@
 		1A8FE7D0C8517FB8C1D0C544 /* CyberSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */; };
 		C92F29BB7BC8A711019FA878 /* DashCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */; };
 		4BAC09980D0C5A14191C613E /* DaylightCleanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */; };
+		8A113A4A74C96C4C81CC6C01 /* EVACockpitGPUKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FADEC096D514F68C844598E /* EVACockpitGPUKit.swift */; };
+		BED3C6D87C710A3325627B61 /* EVACockpitGPURenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E8D3F9A2281B9D156B84E8 /* EVACockpitGPURenderer.swift */; };
+		085BF5F3FDA1308B106DE80A /* EVACockpitShaderSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C81E160FCA20F65654F28FE /* EVACockpitShaderSource.swift */; };
+		7C23DCC7B7A56068CDA0D35A /* EVACockpitTuning.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C8E3EF6DFD5C0164F90EFA /* EVACockpitTuning.swift */; };
 		0D44286C3F7DB4EB2405273D /* HyperdriveTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */; };
 		56B1DC229428A9766A996C69 /* KinetikRaceTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */; };
 		93F7A4F04FC684DF7BAE8A2D /* MotoSportTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */; };
@@ -148,6 +154,7 @@
 		CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardRenderer.swift"; path = "Sources/NinebotDashCore/DashboardRenderer.swift"; sourceTree = "<group>"; };
 		1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiagnosticLogStore.swift"; path = "Sources/NinebotDashCore/DiagnosticLogStore.swift"; sourceTree = "<group>"; };
 		B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DisplayTelemetryAnimator.swift"; path = "Sources/NinebotDashCore/DisplayTelemetryAnimator.swift"; sourceTree = "<group>"; };
+		E0624365332322190A73B473 /* EVADemoDrive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EVADemoDrive.swift"; path = "Sources/NinebotDashCore/EVADemoDrive.swift"; sourceTree = "<group>"; };
 		1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GeneratedThemeRegistry.swift"; path = "Sources/NinebotDashCore/GeneratedThemeRegistry.swift"; sourceTree = "<group>"; };
 		8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GeneratedWhatsNew.swift"; path = "Sources/NinebotDashCore/GeneratedWhatsNew.swift"; sourceTree = "<group>"; };
 		25D96F07E19354B21637482D /* HTTPPreviewServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HTTPPreviewServer.swift"; path = "Sources/NinebotDashCore/HTTPPreviewServer.swift"; sourceTree = "<group>"; };
@@ -171,6 +178,7 @@
 		8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ApexDialTheme.swift"; path = "Sources/NinebotDashCore/Themes/ApexDialTheme.swift"; sourceTree = "<group>"; };
 		C339F7941C5E76C073A50597 /* BladeSportTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BladeSportTheme.swift"; path = "Sources/NinebotDashCore/Themes/BladeSportTheme.swift"; sourceTree = "<group>"; };
 		0067B613E2032D2132179291 /* CoinOpTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CoinOpTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/CoinOpTheme.swift"; sourceTree = "<group>"; };
+		624CDCFDCDAC894A9F1D6667 /* EVACockpitTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EVACockpitTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/EVACockpitTheme.swift"; sourceTree = "<group>"; };
 		CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LightDotsTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/LightDotsTheme.swift"; sourceTree = "<group>"; };
 		4D9D7FE5E17342A9472F439C /* MoonTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoonTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/MoonTheme.swift"; sourceTree = "<group>"; };
 		ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OrbitalPostTheme.swift"; path = "Sources/NinebotDashCore/Themes/Community/OrbitalPostTheme.swift"; sourceTree = "<group>"; };
@@ -179,6 +187,10 @@
 		4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CyberSportTheme.swift"; path = "Sources/NinebotDashCore/Themes/CyberSportTheme.swift"; sourceTree = "<group>"; };
 		2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashCanvas.swift"; path = "Sources/NinebotDashCore/Themes/DashCanvas.swift"; sourceTree = "<group>"; };
 		0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DaylightCleanTheme.swift"; path = "Sources/NinebotDashCore/Themes/DaylightCleanTheme.swift"; sourceTree = "<group>"; };
+		5FADEC096D514F68C844598E /* EVACockpitGPUKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EVACockpitGPUKit.swift"; path = "Sources/NinebotDashCore/Themes/GPUEVA/EVACockpitGPUKit.swift"; sourceTree = "<group>"; };
+		F4E8D3F9A2281B9D156B84E8 /* EVACockpitGPURenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EVACockpitGPURenderer.swift"; path = "Sources/NinebotDashCore/Themes/GPUEVA/EVACockpitGPURenderer.swift"; sourceTree = "<group>"; };
+		7C81E160FCA20F65654F28FE /* EVACockpitShaderSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EVACockpitShaderSource.swift"; path = "Sources/NinebotDashCore/Themes/GPUEVA/EVACockpitShaderSource.swift"; sourceTree = "<group>"; };
+		D9C8E3EF6DFD5C0164F90EFA /* EVACockpitTuning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EVACockpitTuning.swift"; path = "Sources/NinebotDashCore/Themes/GPUEVA/EVACockpitTuning.swift"; sourceTree = "<group>"; };
 		52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HyperdriveTheme.swift"; path = "Sources/NinebotDashCore/Themes/HyperdriveTheme.swift"; sourceTree = "<group>"; };
 		CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KinetikRaceTheme.swift"; path = "Sources/NinebotDashCore/Themes/KinetikRaceTheme.swift"; sourceTree = "<group>"; };
 		6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MotoSportTheme.swift"; path = "Sources/NinebotDashCore/Themes/MotoSportTheme.swift"; sourceTree = "<group>"; };
@@ -275,6 +287,7 @@
 				CD8D6806AD3229784DC51233 /* DashboardRenderer.swift */,
 				1B184DCC718F6CAA47036482 /* DiagnosticLogStore.swift */,
 				B5CDF092F38AEA9404F2C4BF /* DisplayTelemetryAnimator.swift */,
+				E0624365332322190A73B473 /* EVADemoDrive.swift */,
 				1D4ED95F2FABD99FE3EE75FA /* GeneratedThemeRegistry.swift */,
 				8CCF6ED79DA86174D70CA302 /* GeneratedWhatsNew.swift */,
 				25D96F07E19354B21637482D /* HTTPPreviewServer.swift */,
@@ -298,6 +311,7 @@
 				8DC62A2C5B198036F9015E19 /* ApexDialTheme.swift */,
 				C339F7941C5E76C073A50597 /* BladeSportTheme.swift */,
 				0067B613E2032D2132179291 /* CoinOpTheme.swift */,
+				624CDCFDCDAC894A9F1D6667 /* EVACockpitTheme.swift */,
 				CD657A8C112B44C0F0103C39 /* LightDotsTheme.swift */,
 				4D9D7FE5E17342A9472F439C /* MoonTheme.swift */,
 				ABA9AEDDEF2594ED90B8DAE8 /* OrbitalPostTheme.swift */,
@@ -306,6 +320,10 @@
 				4ED7DB15D19CA74C86361639 /* CyberSportTheme.swift */,
 				2491ACEBEA236A43FCAB3DE8 /* DashCanvas.swift */,
 				0E66087741876E486DA29F46 /* DaylightCleanTheme.swift */,
+				5FADEC096D514F68C844598E /* EVACockpitGPUKit.swift */,
+				F4E8D3F9A2281B9D156B84E8 /* EVACockpitGPURenderer.swift */,
+				7C81E160FCA20F65654F28FE /* EVACockpitShaderSource.swift */,
+				D9C8E3EF6DFD5C0164F90EFA /* EVACockpitTuning.swift */,
 				52764C60C1041BE3851148F7 /* HyperdriveTheme.swift */,
 				CF2F1A5C57B5B34C7BCDD22E /* KinetikRaceTheme.swift */,
 				6967B2667DF2FC308FCEF508 /* MotoSportTheme.swift */,
@@ -466,6 +484,7 @@
 				1B0C7B69C9ECCD9186B5AA4D /* DashboardRenderer.swift in Sources */,
 				B90EC9CAAE45372E4207E8F7 /* DiagnosticLogStore.swift in Sources */,
 				DA9A480E777C8710FBD9684E /* DisplayTelemetryAnimator.swift in Sources */,
+				D1F690ED0CE64688A340485E /* EVADemoDrive.swift in Sources */,
 				E5C51264910B204A1608F857 /* GeneratedThemeRegistry.swift in Sources */,
 				DF5ED133A0509A6BC54DD46E /* GeneratedWhatsNew.swift in Sources */,
 				5ECE4376EEF13A8025EEA451 /* HTTPPreviewServer.swift in Sources */,
@@ -489,6 +508,7 @@
 				6CA53A5F777BFFDD3840E439 /* ApexDialTheme.swift in Sources */,
 				BDB87FD54A192C00330E6DA6 /* BladeSportTheme.swift in Sources */,
 				FFDE89BFD58A7139BDF19282 /* CoinOpTheme.swift in Sources */,
+				E12E1CF27A68B4D21F5AC41C /* EVACockpitTheme.swift in Sources */,
 				ADC18E46F5C5DB65080DA0DB /* LightDotsTheme.swift in Sources */,
 				4C967E2152963F2C83EC95F3 /* MoonTheme.swift in Sources */,
 				CB4BB2B41C2AEFCDC32CEB02 /* OrbitalPostTheme.swift in Sources */,
@@ -497,6 +517,10 @@
 				1A8FE7D0C8517FB8C1D0C544 /* CyberSportTheme.swift in Sources */,
 				C92F29BB7BC8A711019FA878 /* DashCanvas.swift in Sources */,
 				4BAC09980D0C5A14191C613E /* DaylightCleanTheme.swift in Sources */,
+				8A113A4A74C96C4C81CC6C01 /* EVACockpitGPUKit.swift in Sources */,
+				BED3C6D87C710A3325627B61 /* EVACockpitGPURenderer.swift in Sources */,
+				085BF5F3FDA1308B106DE80A /* EVACockpitShaderSource.swift in Sources */,
+				7C23DCC7B7A56068CDA0D35A /* EVACockpitTuning.swift in Sources */,
 				0D44286C3F7DB4EB2405273D /* HyperdriveTheme.swift in Sources */,
 				56B1DC229428A9766A996C69 /* KinetikRaceTheme.swift in Sources */,
 				93F7A4F04FC684DF7BAE8A2D /* MotoSportTheme.swift in Sources */,
@@ -588,7 +612,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.6.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotdash;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitan.evadash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -610,7 +634,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.6.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zyfzsi.ninebotdash;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitan.evadash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
