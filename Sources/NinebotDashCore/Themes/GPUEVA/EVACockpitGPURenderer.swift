@@ -230,6 +230,14 @@ public final class EVACockpitGPURenderer {
         if s.speedKmh >= tuning.criticalThresholdKmh {
             t.criticalElapsed = 1.0
         }
+
+        if s.tirePressure.hasSamples,
+           let front = s.tirePressure.frontPressureBar,
+           let rear = s.tirePressure.rearPressureBar {
+            t.tpmsText = "F " + String(format: "%.1f", front) + "  R " + String(format: "%.1f", rear)
+        } else {
+            t.tpmsText = ""
+        }
         return (t, battery)
     }
 }

@@ -60,7 +60,7 @@ jobs:
         run: |
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" iOSApp/Info.plist)
           BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" iOSApp/Info.plist)
-          IPA_NAME="NinebotDash-${VERSION}-build${BUILD}-unsigned.ipa"
+          IPA_NAME="EVADash-${VERSION}-build${BUILD}-unsigned.ipa"
           mkdir -p Payload dist
           cp -R build/Build/Products/Release-iphoneos/NinebotDash.app Payload/
           for legal in LICENSE NOTICE; do
@@ -70,7 +70,7 @@ jobs:
             fi
           done
           zip -qry "dist/${IPA_NAME}" Payload
-          cp "dist/${IPA_NAME}" dist/NinebotDash-unsigned.ipa
+          cp "dist/${IPA_NAME}" dist/EVADash-unsigned.ipa
           shasum -a 256 "dist/${IPA_NAME}" > "dist/${IPA_NAME}.sha256"
           ls -lh dist/
           cat "dist/${IPA_NAME}.sha256"
@@ -91,14 +91,14 @@ jobs:
       - name: Upload iOS IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NinebotDash-unsigned-ipa
+          name: EVADash-unsigned-ipa
           path: |
-            dist/NinebotDash-*-unsigned.ipa
-            dist/NinebotDash-*-unsigned.ipa.sha256
+            dist/EVADash-*-unsigned.ipa
+            dist/EVADash-*-unsigned.ipa.sha256
 
   publish-release:
     needs: [build-ipa]
-    if: github.repository == 'zyfzsi/NinebotDash' && needs.build-ipa.outputs.release_tag != ''
+    if: needs.build-ipa.outputs.release_tag != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -122,7 +122,7 @@ jobs:
           ls -lh release-assets/
           NOTES_FILE="RELEASE_NOTES.md"
           if [[ ! -f "${NOTES_FILE}" ]]; then
-            printf '## NinebotDash %s (Build %s)\n\n适用于九号全彩 TFT 仪表的自定义运动仪表投屏工具（iOS 16.0+ 未签名 IPA）。\n' "${RELEASE_TAG}" "${BUILD}" > "${NOTES_FILE}"
+            printf '## EVA Dash %s (Build %s)\n\n九号全彩 TFT 仪表自定义运动仪表投屏工具（iOS 16.0+ 未签名 IPA）。\n\n本版本为 NinebotDash 的非官方衍生版（GPL-3.0 第 7 条）。\n' "${RELEASE_TAG}" "${BUILD}" > "${NOTES_FILE}"
           fi
 
           ASSETS=(
@@ -135,12 +135,12 @@ jobs:
             gh release upload "${RELEASE_TAG}" "${ASSETS[@]}" --repo "${GITHUB_REPOSITORY}" --clobber
             gh release edit "${RELEASE_TAG}" \
               --repo "${GITHUB_REPOSITORY}" \
-              --title "NinebotDash ${RELEASE_TAG} (Build ${BUILD})" \
+              --title "EVA Dash ${RELEASE_TAG} (Build ${BUILD})" \
               --notes-file "${NOTES_FILE}"
           else
             echo "Creating Release ${RELEASE_TAG} on ${GITHUB_REPOSITORY}..."
             gh release create "${RELEASE_TAG}" "${ASSETS[@]}" \
               --repo "${GITHUB_REPOSITORY}" \
-              --title "NinebotDash ${RELEASE_TAG} (Build ${BUILD})" \
+              --title "EVA Dash ${RELEASE_TAG} (Build ${BUILD})" \
               --notes-file "${NOTES_FILE}"
           fi

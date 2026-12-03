@@ -135,6 +135,8 @@ public struct EVAGPUTelemetry {
     public var atFieldPhase: Float = 0.0
     public var flareIntensity: Float = 0.0
     public var criticalElapsed: Float = 0.0
+    /// Compact TPMS string, e.g. "F 2.4  R 2.6" — empty hides the row entirely.
+    public var tpmsText: String = ""
 
     public var warpThresholdKmh: Float = 45.0
     public var criticalThresholdKmh: Float = 100.0
@@ -354,6 +356,7 @@ public final class EVAGPUHUDScene: SKScene {
     private let berserkBtnBg = SKShapeNode()
     private let berserkBtnLbl = SKLabelNode(fontNamed: "AvenirNext-HeavyItalic")
     private let gyroLockLabel = SKLabelNode(fontNamed: "Menlo-Bold")
+    private let tpmsLabel = SKLabelNode(fontNamed: "Menlo-Bold")
 
     // Gyro-Locked Core + Compass + Comet Heads + Restraint Clamps
     private let compassNode = SKNode()
@@ -511,6 +514,13 @@ public final class EVAGPUHUDScene: SKScene {
         powerLabel.horizontalAlignmentMode = .left
         powerLabel.position = CGPoint(x: -368, y: 4)
         wingsContainer.addChild(powerLabel)
+
+        tpmsLabel.fontSize = 11
+        tpmsLabel.horizontalAlignmentMode = .left
+        tpmsLabel.fontColor = SKColor(white: 0.72, alpha: 1)
+        tpmsLabel.position = CGPoint(x: -368, y: -132)
+        tpmsLabel.isHidden = true
+        wingsContainer.addChild(tpmsLabel)
 
         // Framed Synchro Oscilloscope Box
         let scopeBox = SKShapeNode(rectOf: CGSize(width: 162, height: 92), cornerRadius: 4)
@@ -969,9 +979,9 @@ public final class EVAGPUHUDScene: SKScene {
     public func applyFiveInchSafeArea() {
         headerLabel.position = CGPoint(x: 0, y: 186)
         rightNavGroup.setScale(0.68)
-        rightNavGroup.position = CGPoint(x: 95.0, y: -130.0)
+        rightNavGroup.position = CGPoint(x: 132.0, y: -134.0)
         rightTacticalGroup.setScale(0.68)
-        rightTacticalGroup.position = CGPoint(x: 95.0, y: -130.0)
+        rightTacticalGroup.position = CGPoint(x: 132.0, y: -134.0)
     }
 
     func apply(_ t: EVAGPUTelemetry, time: Float) {
@@ -1081,6 +1091,10 @@ public final class EVAGPUHUDScene: SKScene {
         berserkBtnBg.fillColor = warp > 0.05 ? pal.primarySK : pal.bgPanelSK
         berserkBtnLbl.fontColor = warp > 0.05 ? .black : .white
         gyroLockLabel.fontColor = warp > 0.05 ? .white : SKColor(white: 0.65, alpha: 1)
+
+        // Compact frameless TPMS (Spec v3.2): only when real samples exist.
+        tpmsLabel.text = t.tpmsText
+        tpmsLabel.isHidden = t.tpmsText.isEmpty
 
         // VFX: L.C.L. Bubbles, Sparks, Lightning, Spatial Cracks & REGEN Backflow
         spatialCracksNode.isHidden = !crit
