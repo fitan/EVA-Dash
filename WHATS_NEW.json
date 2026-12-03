@@ -1,7 +1,7 @@
 {
-  "version": "1.6.4",
-  "title": "版本更新",
-  "subtitle": "来看看这次的新贡献和新功能",
+  "version": "1.0.0",
+  "title": "EVA Dash 1.0.0",
+  "subtitle": "福音战士剧场版座舱首次发布",
   "authorWorks": [
     {
       "author": "deanwu333",
@@ -28,6 +28,21 @@
   ],
   "features": [
     {
+      "icon": "sparkles",
+      "title": "EVA 剧场版主题",
+      "summary": "八边形陀螺核心、四枚梯形约束夹爪、爬升能量弧与 A.T. 力场隧道，超过阈值触发全屏告警。"
+    },
+    {
+      "icon": "bolt",
+      "title": "GPU 渲染通道",
+      "summary": "iOS 侧走 Metal + SpriteKit 实时渲染（泛光、径向模糊、色调映射），矢量版保留为小屏与 Android 回退。"
+    },
+    {
+      "icon": "palette",
+      "title": "可调触发阈值",
+      "summary": "巡航到加速的 warp 阈值、全屏告警阈值与冲击帧开关均可在运行时配置。"
+    },
+    {
       "icon": "bluetooth",
       "title": "九号一键蓝牙配对",
       "summary": "无需折腾提取凭证，车旁按一下 P 键即可完成配对，并自动打开「投屏时自动开启仪表画面」。"
@@ -43,5 +58,5 @@
       "summary": "外接控制器新增凌博与 APT 协议直连，车速、功率和温度直接上屏。"
     }
   ],
-  "bugfixSummary": "修复了若干 bug（笑），弹窗显示和蓝牙重连更稳了。"
+  "bugfixSummary": "首个衍生版本：修复了原生保留区遮黑、5 寸右翼被浮窗遮挡、胎压缺失等问题。"
 }
