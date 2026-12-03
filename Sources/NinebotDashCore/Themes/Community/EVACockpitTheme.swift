@@ -671,6 +671,20 @@ private func drawEVAChrome(
                    weight: DashFontWeight.bold, color: pal.textPrimary, align: DashTextAlign.left, monoDigits: true)
     canvas.drawText(text: fmt1(ctx.s.tripDistanceKm) + " km", x: 566.0, y: 452.0, size: 13.0,
                    weight: DashFontWeight.bold, color: pal.textSecondary, align: DashTextAlign.left, monoDigits: true)
+
+    // Compact frameless TPMS (Spec v3.2): only when real samples exist, never a "-- bar" placeholder.
+    if ctx.effectiveTires.hasSamples,
+       let front = ctx.effectiveTires.frontPressureBar,
+       let rear = ctx.effectiveTires.rearPressureBar {
+        canvas.drawText(text: "F", x: 690.0, y: 452.0, size: 9.0,
+                       weight: DashFontWeight.bold, color: pal.textMuted, align: DashTextAlign.left)
+        canvas.drawText(text: fmt1(front), x: 704.0, y: 452.0, size: 13.0,
+                       weight: DashFontWeight.bold, color: pal.textPrimary, align: DashTextAlign.left, monoDigits: true)
+        canvas.drawText(text: "R", x: 760.0, y: 452.0, size: 9.0,
+                       weight: DashFontWeight.bold, color: pal.textMuted, align: DashTextAlign.left)
+        canvas.drawText(text: fmt1(rear), x: 774.0, y: 452.0, size: 13.0,
+                       weight: DashFontWeight.bold, color: pal.textPrimary, align: DashTextAlign.left, monoDigits: true)
+    }
 }
 
 // MARK: - Critical alert suite

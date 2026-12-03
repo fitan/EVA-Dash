@@ -963,6 +963,17 @@ public final class EVAGPUHUDScene: SKScene {
         apply(tel, time: Float(currentTime))
     }
 
+    /// Reflows the 800x480 v11 composition into the Ninebot 5-inch safe area:
+    /// the native status bar occupies y 0..48 and the floating card covers
+    /// x 616..844 / y 48..268. The right wing would otherwise be hidden behind it.
+    public func applyFiveInchSafeArea() {
+        headerLabel.position = CGPoint(x: 0, y: 186)
+        rightNavGroup.setScale(0.68)
+        rightNavGroup.position = CGPoint(x: 95.0, y: -130.0)
+        rightTacticalGroup.setScale(0.68)
+        rightTacticalGroup.position = CGPoint(x: 95.0, y: -130.0)
+    }
+
     func apply(_ t: EVAGPUTelemetry, time: Float) {
         let warp = t.warpIntensity
         let crit = t.isCriticalOverlimit

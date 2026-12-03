@@ -527,6 +527,16 @@ private fun drawEVAChrome(canvas: DashCanvas, ctx: DashThemeContext, pal: DashTh
     // Required clock + trip
     canvas.drawText(text = snapshotClockText(ctx.s), x = 470.0, y = 452.0, size = 15.0, weight = DashFontWeight.BOLD, color = pal.textPrimary, align = DashTextAlign.LEFT, monoDigits = true)
     canvas.drawText(text = fmt1(ctx.s.tripDistanceKm) + " km", x = 566.0, y = 452.0, size = 13.0, weight = DashFontWeight.BOLD, color = pal.textSecondary, align = DashTextAlign.LEFT, monoDigits = true)
+
+    // Compact frameless TPMS (Spec v3.2): only when real samples exist, never a "-- bar" placeholder.
+    if ctx.effectiveTires.hasSamples,
+       val front = ctx.effectiveTires.frontPressureBar,
+       val rear = ctx.effectiveTires.rearPressureBar {
+        canvas.drawText(text = "F", x = 690.0, y = 452.0, size = 9.0, weight = DashFontWeight.BOLD, color = pal.textMuted, align = DashTextAlign.LEFT)
+        canvas.drawText(text = fmt1(front), x = 704.0, y = 452.0, size = 13.0, weight = DashFontWeight.BOLD, color = pal.textPrimary, align = DashTextAlign.LEFT, monoDigits = true)
+        canvas.drawText(text = "R", x = 760.0, y = 452.0, size = 9.0, weight = DashFontWeight.BOLD, color = pal.textMuted, align = DashTextAlign.LEFT)
+        canvas.drawText(text = fmt1(rear), x = 774.0, y = 452.0, size = 13.0, weight = DashFontWeight.BOLD, color = pal.textPrimary, align = DashTextAlign.LEFT, monoDigits = true)
+    }
 }
 
 // MARK: - Critical alert suite

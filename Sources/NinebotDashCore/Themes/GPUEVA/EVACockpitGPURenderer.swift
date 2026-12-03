@@ -61,12 +61,15 @@ public final class EVACockpitGPURenderer {
         ].merging(attrs) { _, new in new } as CFDictionary, &pool)
 
         spriteRenderer.scene = s
+        s.applyFiveInchSafeArea()
     }
 
     private var lastBatteryPercent = 86
 
     /// Renders one 848x480 frame of the EVA cockpit for the given telemetry snapshot.
-    public func render(snapshot: TelemetrySnapshot) -> CVPixelBuffer? {
+    /// Native overlay keep-outs are painted pure black afterwards: the Metal tunnel is
+    /// full-bleed, but the spec requires 0-pixel intrusion into the firmware's regions.
+    public func render(snapshot: TelemetrySnapshot, screen: DashScreenProfile = .fiveInch) -> CVPixelBuffer? {
         let now = ProcessInfo.processInfo.systemUptime
         let dt = Float(min(max(now - lastTick, 0.001), 0.1))
         lastTick = now
@@ -129,7 +132,65 @@ public final class EVACockpitGPURenderer {
         commandBuffer.waitUntilCompleted()
 
         CVMetalTextureCacheFlush(cache, 0)
+        maskKeepouts(in: pb, screen: screen)
         return pb
+    }
+
+    // MARK: - Keep-out masking
+
+    private func maskKeepouts(in pb: CVPixelBuffer, screen: DashScreenProfile) {
+        let rects = Self.keepoutPixelRects(screen: screen, width: Self.width, height: Self.height)
+        guard !rects.isEmpty else { return }
+
+        CVPixelBufferLockBaseAddress(pb, [])
+        defer { CVPixelBufferUnlockBaseAddress(pb, []) }
+        guard let base = CVPixelBufferGetBaseAddress(pb) else { return }
+        let bpr = CVPixelBufferGetBytesPerRow(pb)
+
+        for r in rects {
+            guard r.x1 > r.x0, r.y1 > r.y0 else { continue }
+            for y in r.y0..<r.y1 {
+                let row = base.advanced(by: y * bpr)
+                for x in r.x0..<r.x1 {
+                    // BGRA, premultiplied: pure black, opaque alpha
+                    let px = row.advanced(by: x * 4)
+                    px.storeBytes(of: UInt8(0), as: UInt8.self)
+                    px.advanced(by: 1).storeBytes(of: UInt8(0), as: UInt8.self)
+                    px.advanced(by: 2).storeBytes(of: UInt8(0), as: UInt8.self)
+                    px.advanced(by: 3).storeBytes(of: UInt8(255), as: UInt8.self)
+                }
+            }
+        }
+    }
+
+    static func keepoutPixelRects(
+        screen: DashScreenProfile,
+        width: Int,
+        height: Int
+    ) -> [(x0: Int, y0: Int, x1: Int, y1: Int)] {
+        var out: [(x0: Int, y0: Int, x1: Int, y1: Int)] = []
+        let w = Double(width)
+        let h = Double(height)
+
+        func add(_ x: Double, _ y: Double, _ rw: Double, _ rh: Double) {
+            let x0 = Int(x.rounded(.down))
+            let y0 = Int(y.rounded(.down))
+            let x1 = Int((x + rw).rounded(.up))
+            let y1 = Int((y + rh).rounded(.up))
+            out.append((max(0, x0), max(0, y0), min(width, x1), min(height, y1)))
+        }
+
+        if screen.topInset > 0 { add(0, 0, w, screen.topInset) }
+        if screen.bottomInset > 0 { add(0, h - screen.bottomInset, w, screen.bottomInset) }
+        if screen.leftInset > 0 { add(0, 0, screen.leftInset, h) }
+        if screen.rightInset > 0 { add(w - screen.rightInset, 0, screen.rightInset, h) }
+        if let fk = screen.floatingKeepout {
+            add(fk.minX, fk.minY, fk.width, fk.height)
+        }
+        for ex in screen.extraKeepouts {
+            add(ex.minX, ex.minY, ex.width, ex.height)
+        }
+        return out
     }
 
     /// Warms up SpriteKit label/glow textures so the first live frame has no white blocks.

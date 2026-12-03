@@ -91,7 +91,7 @@ public final class DashboardRenderer {
            renderW == EVACockpitGPURenderer.width,
            renderH == EVACockpitGPURenderer.height,
            let gpu = evaCockpitGPU,
-           let gpuBuffer = gpu.render(snapshot: snapshot) {
+           let gpuBuffer = gpu.render(snapshot: snapshot, screen: screenProfile) {
             return gpuBuffer
         }
 
