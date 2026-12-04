@@ -104,6 +104,7 @@
 		107902592732E1CC5DC04AA4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB583DC71C744CFF1BCDD0C /* ContentView.swift */; };
 		7700BF7AD9821E2EF80CBBAB /* CoreBluetoothTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */; };
 		35F21487CD084E7E751A2D65 /* DashboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9D2AC685C3B76EA674AEA1 /* DashboardController.swift */; };
+		803D7FE8BC14BC56EFB4FA7E /* EVACockpitSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D990BA31AD8A42CEFAC9940C /* EVACockpitSettingsView.swift */; };
 		0A435A5CDCEEE12BCDF67B79 /* ExternalControllerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33CC8BFDC3BFEDB79D3AB333 /* ExternalControllerSettingsView.swift */; };
 		6BD883AB92227B6AB7EFD70E /* KeychainCredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5868001BE61ED271BD4BBFA0 /* KeychainCredentialStore.swift */; };
 		9A88D73233F8CA4D5AA34C10 /* LocationMotionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC389918DA4F52DD0869990A /* LocationMotionProvider.swift */; };
@@ -216,6 +217,7 @@
 		4CB583DC71C744CFF1BCDD0C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentView.swift"; path = "iOSApp/ContentView.swift"; sourceTree = "<group>"; };
 		6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CoreBluetoothTransport.swift"; path = "iOSApp/CoreBluetoothTransport.swift"; sourceTree = "<group>"; };
 		5F9D2AC685C3B76EA674AEA1 /* DashboardController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardController.swift"; path = "iOSApp/DashboardController.swift"; sourceTree = "<group>"; };
+		D990BA31AD8A42CEFAC9940C /* EVACockpitSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EVACockpitSettingsView.swift"; path = "iOSApp/EVACockpitSettingsView.swift"; sourceTree = "<group>"; };
 		33CC8BFDC3BFEDB79D3AB333 /* ExternalControllerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ExternalControllerSettingsView.swift"; path = "iOSApp/ExternalControllerSettingsView.swift"; sourceTree = "<group>"; };
 		5868001BE61ED271BD4BBFA0 /* KeychainCredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainCredentialStore.swift"; path = "iOSApp/KeychainCredentialStore.swift"; sourceTree = "<group>"; };
 		EC389918DA4F52DD0869990A /* LocationMotionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocationMotionProvider.swift"; path = "iOSApp/LocationMotionProvider.swift"; sourceTree = "<group>"; };
@@ -358,6 +360,7 @@
 				4CB583DC71C744CFF1BCDD0C /* ContentView.swift */,
 				6AA45959B827CC7286577649 /* CoreBluetoothTransport.swift */,
 				5F9D2AC685C3B76EA674AEA1 /* DashboardController.swift */,
+				D990BA31AD8A42CEFAC9940C /* EVACockpitSettingsView.swift */,
 				33CC8BFDC3BFEDB79D3AB333 /* ExternalControllerSettingsView.swift */,
 				5868001BE61ED271BD4BBFA0 /* KeychainCredentialStore.swift */,
 				EC389918DA4F52DD0869990A /* LocationMotionProvider.swift */,
@@ -546,6 +549,7 @@
 				107902592732E1CC5DC04AA4 /* ContentView.swift in Sources */,
 				7700BF7AD9821E2EF80CBBAB /* CoreBluetoothTransport.swift in Sources */,
 				35F21487CD084E7E751A2D65 /* DashboardController.swift in Sources */,
+				803D7FE8BC14BC56EFB4FA7E /* EVACockpitSettingsView.swift in Sources */,
 				0A435A5CDCEEE12BCDF67B79 /* ExternalControllerSettingsView.swift in Sources */,
 				6BD883AB92227B6AB7EFD70E /* KeychainCredentialStore.swift in Sources */,
 				9A88D73233F8CA4D5AA34C10 /* LocationMotionProvider.swift in Sources */,

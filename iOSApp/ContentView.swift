@@ -128,6 +128,7 @@ struct ContentView: View {
     @State private var showBLESettings = false
     @State private var showControllerSettings = false
     @State private var showBatterySettings = false
+    @State private var showEVACockpitSettings = false
     @State private var showNavigationSheet = false
     @State private var showLogs = false
     @State private var confirmResetTrip = false
@@ -185,6 +186,7 @@ struct ContentView: View {
                     onOpenBLESettings: { presentAfterSettings { showBLESettings = true } },
                     onOpenControllerSettings: { presentAfterSettings { showControllerSettings = true } },
                     onOpenBatterySettings: { presentAfterSettings { showBatterySettings = true } },
+                    onOpenEVACockpitSettings: { presentAfterSettings { showEVACockpitSettings = true } },
                     onOpenNavigationSettings: { presentAfterSettings { showNavigationSheet = true } },
                     onOpenWhatsNew: { presentAfterSettings { controller.reopenWhatsNew() } },
                     onOpenWelcomeNotice: { presentAfterSettings { controller.reopenWelcomeNotice() } }
@@ -198,6 +200,9 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showBatterySettings) {
                 BatterySettingsView(controller: controller)
+            }
+            .sheet(isPresented: $showEVACockpitSettings) {
+                EVACockpitSettingsView()
             }
             .sheet(isPresented: $showNavigationSheet) {
                 NavigationSheetView(controller: controller)
@@ -1799,6 +1804,7 @@ private struct SettingsSheet: View {
     let onOpenBLESettings: () -> Void
     let onOpenControllerSettings: () -> Void
     let onOpenBatterySettings: () -> Void
+    let onOpenEVACockpitSettings: () -> Void
     let onOpenNavigationSettings: () -> Void
     let onOpenWhatsNew: () -> Void
     let onOpenWelcomeNotice: () -> Void
@@ -1832,6 +1838,13 @@ private struct SettingsSheet: View {
                         icon: "battery.75percent",
                         tint: DS.green,
                         action: onOpenBatterySettings
+                    )
+                    SettingsNavRow(
+                        title: "EVA 座舱阈值",
+                        subtitle: EVACockpitTuning.load().summaryText,
+                        icon: "gauge.with.dots.needle.67percent",
+                        tint: DS.accent,
+                        action: onOpenEVACockpitSettings
                     )
                     if controller.dashboardModel.brand != .zeeho {
                         SettingsNavRow(

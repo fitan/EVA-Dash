@@ -24,6 +24,9 @@ public final class EVACockpitGPURenderer {
 
     private var lastTick = ProcessInfo.processInfo.systemUptime
     private var elapsed: Float = 0
+    /// Seconds since the speed first crossed the critical threshold; drives the
+    /// progressive reveal of the 警告 hexes and the NERV error pop-ups, like v11.
+    private var criticalElapsed: Float = 0
     private var didWarmUp = false
     private let designSize = CGSize(width: 800, height: 480)
 
@@ -31,6 +34,7 @@ public final class EVACockpitGPURenderer {
     public var tuning = EVACockpitTuning.load() {
         didSet { scene.impactFlashEnabled = tuning.impactFlashEnabled }
     }
+    private var appliedTuningRevision: Int = EVACockpitTuning.revision
 
     public init?() {
         guard let r = EVAGPUMetalRenderer() else { return nil }
@@ -70,6 +74,11 @@ public final class EVACockpitGPURenderer {
     /// Native overlay keep-outs are painted pure black afterwards: the Metal tunnel is
     /// full-bleed, but the spec requires 0-pixel intrusion into the firmware's regions.
     public func render(snapshot: TelemetrySnapshot, screen: DashScreenProfile = .fiveInch) -> CVPixelBuffer? {
+        // Hot-reload thresholds saved by the in-app settings sheet (no restart needed).
+        if EVACockpitTuning.revision != appliedTuningRevision {
+            appliedTuningRevision = EVACockpitTuning.revision
+            tuning = EVACockpitTuning.load()
+        }
         let now = ProcessInfo.processInfo.systemUptime
         let dt = Float(min(max(now - lastTick, 0.001), 0.1))
         lastTick = now
@@ -77,7 +86,14 @@ public final class EVACockpitGPURenderer {
 
         let mapped = map(snapshot, holdBattery: lastBatteryPercent)
         lastBatteryPercent = mapped.1
-        let tel = mapped.0
+        var tel = mapped.0
+        if tel.isCriticalOverlimit {
+            criticalElapsed += dt
+            tel.criticalElapsed = criticalElapsed
+        } else {
+            criticalElapsed = 0
+            tel.criticalElapsed = 0
+        }
         renderer.theme = .eva01Unit
         renderer.telemetry = tel
         renderer.advance(dt: dt)
@@ -227,9 +243,6 @@ public final class EVACockpitGPURenderer {
         t.accelG = Float(s.longitudinalG)
         t.syncRate = Float(min(480, 62 + max(0, s.speedKmh) * 3.4))
         t.navDistM = Int(s.navigation?.remainingDistanceMeters ?? 0)
-        if s.speedKmh >= tuning.criticalThresholdKmh {
-            t.criticalElapsed = 1.0
-        }
 
         if s.tirePressure.hasSamples,
            let front = s.tirePressure.frontPressureBar,
