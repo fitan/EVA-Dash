@@ -8,10 +8,10 @@ package com.zyfzsi.ninebotdash.core.whatsnew
 
 object WhatsNewCatalog {
     val current: WhatsNewRelease = WhatsNewRelease(
-        version = "1.0.0",
-        releaseKey = "1.0.0",
-        title = "EVA Dash 1.0.0",
-        subtitle = "福音战士剧场版座舱首次发布",
+        version = "1.0.1",
+        releaseKey = "1.0.1",
+        title = "EVA Dash 1.0.1",
+        subtitle = "阈值随手调，告警逐帧来",
         authorWorks = listOf(
             WhatsNewAuthorWork(
                 author = "deanwu333",
@@ -31,6 +31,8 @@ object WhatsNewCatalog {
             )
         ),
         features = listOf(
+            WhatsNewFeatureItem(icon = WhatsNewFeatureIcon.PALETTE, title = "App 内阈值设置", summary = "设置 → EVA 座舱阈值：拖动滑杆即可修改机甲觉醒与全屏告警的触发速度、开关跨线冲击帧，保存后下一帧生效，无需重启或重新编译。"),
+            WhatsNewFeatureItem(icon = WhatsNewFeatureIcon.SPARKLES, title = "告警逐帧弹出", summary = "越过阈值后，8 个报错窗在 0.43 秒内由 2 个递增到 8 个，16 枚警告六边形在 0.375 秒内铺满，与剧场版时间线一致。"),
             WhatsNewFeatureItem(icon = WhatsNewFeatureIcon.SPARKLES, title = "EVA 剧场版主题", summary = "八边形陀螺核心、四枚梯形约束夹爪、爬升能量弧与 A.T. 力场隧道，超过阈值触发全屏告警。"),
             WhatsNewFeatureItem(icon = WhatsNewFeatureIcon.BOLT, title = "GPU 渲染通道", summary = "iOS 侧走 Metal + SpriteKit 实时渲染（泛光、径向模糊、色调映射），矢量版保留为小屏与 Android 回退。"),
             WhatsNewFeatureItem(icon = WhatsNewFeatureIcon.PALETTE, title = "可调触发阈值", summary = "巡航到加速的 warp 阈值、全屏告警阈值与冲击帧开关均可在运行时配置。"),
@@ -38,6 +40,6 @@ object WhatsNewCatalog {
             WhatsNewFeatureItem(icon = WhatsNewFeatureIcon.SPARKLES, title = "离线优先与配对密钥管理", summary = "同时存在离线凭证和本机配对密钥时优先读取离线凭证，配对密钥支持左滑单独删除。"),
             WhatsNewFeatureItem(icon = WhatsNewFeatureIcon.BOLT, title = "凌博 / APT 控制器支持", summary = "外接控制器新增凌博与 APT 协议直连，车速、功率和温度直接上屏。")
         ),
-        bugfixSummary = "首个衍生版本：修复了原生保留区遮黑、5 寸右翼被浮窗遮挡、胎压缺失等问题。"
+        bugfixSummary = "修复了告警套件瞬间全出的问题，并让阈值修改即时生效。"
     )
 }
